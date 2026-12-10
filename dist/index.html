@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>来自代码的浪漫 · 3D粒子圣诞树</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"
+    />
+    <script type="module" crossorigin src="./assets/index-YcxoivIM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzvmNdiy.css">
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="webgl-canvas"></canvas>
+
+      <!-- 左上角 noel.js 实时代码 HUD -->
+      <aside id="code-hud" aria-label="noel.js 实时代码">
+        <div class="hud-header">
+          <span class="hud-filename">noel.js</span>
+          <span id="hud-time" class="hud-time">00.0 s</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div id="hud-comment" class="hud-comment">// 穿越星门</div>
+        <div id="hud-lines" class="hud-lines"></div>
+      </aside>
+
+      <!-- 右侧圣诞祝福语（第 6 幕显现） -->
+      <section id="wish-panel" aria-live="polite">
+        <h1 id="wish-title" class="wish-title">Merry Christmas</h1>
+        <div class="wish-cn">
+          <p id="wish-line1" class="wish-line">愿你牵挂的人，这个冬天都好。</p>
+          <p id="wish-line2" class="wish-line">替他们许愿的时候，</p>
+          <p id="wish-line3" class="wish-line">记得给自己也留一个。</p>
+        </div>
+        <p id="wish-en" class="wish-en">May this winter be kind to you, too.</p>
+      </section>
+
+      <!-- 底部极简自动隐藏控制栏 -->
+      <div id="controls-hotspot" aria-hidden="true"></div>
+      <footer id="controls-bar" class="controls-bar">
+        <button id="btn-play" class="ctrl-btn" type="button" title="播放 / 暂停">
+          暂停
+        </button>
+        <input
+          id="timeline-slider"
+          class="timeline-slider"
+          type="range"
+          min="0"
+          max="22"
+          step="0.05"
+          value="0"
+          aria-label="时间进度"
+        />
+        <span id="ctrl-time" class="ctrl-time">00.0 / 22.0s</span>
+        <button id="btn-replay" class="ctrl-btn" type="button" title="重播">
+          重播
+        </button>
+        <button id="btn-music" class="ctrl-btn" type="button" title="背景音乐">
+          音乐: 关
+        </button>
+        <label class="ctrl-btn ctrl-file-label" title="导入本地 MP3">
+          导入MP3
+          <input id="input-audio" type="file" accept="audio/*" hidden />
+        </label>
+        <button id="btn-edit-wish" class="ctrl-btn" type="button" title="自定义祝福语">
+          祝福语
+        </button>
+        <button id="btn-pure" class="ctrl-btn" type="button" title="纯净模式">
+          纯净
+        </button>
+      </footer>
+
+      <!-- 自定义祝福语弹窗 -->
+      <div id="wish-modal" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+          <h2 id="modal-heading">自定义圣诞祝福语</h2>
+          <label class="field">
+            <span>主标题（英文花体）</span>
+            <input id="edit-title" type="text" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>中文祝福第一行</span>
+            <input id="edit-line1" type="text" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>中文祝福第二行</span>
+            <input id="edit-line2" type="text" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>中文祝福第三行</span>
+            <input id="edit-line3" type="text" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>英文落款（斜体）</span>
+            <input id="edit-en" type="text" maxlength="60" />
+          </label>
+          <div class="modal-actions">
+            <button id="btn-reset-wish" class="ctrl-btn" type="button">恢复默认</button>
+            <div class="modal-right-actions">
+              <button id="btn-cancel-wish" class="ctrl-btn" type="button">取消</button>
+              <button id="btn-save-wish" class="ctrl-btn primary" type="button">保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
